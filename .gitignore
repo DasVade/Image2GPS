@@ -1,0 +1,39 @@
+# Local environments, tool caches and runs
+.venv/
+.training-deps/
+.course-cpu/
+__pycache__/
+*.py[cod]
+experiment/
+data/
+course/
+图片/
+train-*/
+tested baseline-*/
+training_211213/submission/
+training_211213/torch_cache/
+training_211213/train_gps.py
+training_211213/train_place.py
+training_211213/tune_place.py
+training_211213/select_ensemble.py
+training_211213/resnet_model.py
+training_211213/place_model.py
+training_211213/eval_project_a.py
+
+# Local inputs, generated outputs and credentials
+*.zip
+*.csv
+*.jpg
+*.jpeg
+*.JPG
+*.JPEG
+*.png
+*.heic
+*.HEIC
+*.pt
+*.pth
+*.safetensors
+.env
+.env.*
+.DS_Store
+*:Zone.Identifier
