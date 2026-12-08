@@ -1,6 +1,14 @@
 # Image2GPS
 
-CIS5190 final project. Predict a camera's latitude and longitude from a Penn walkway photograph. The selected two-encoder ensemble averaged **49.38 m** on 76 locally held-out photos versus **103.77 m** for the course checkpoint. The validation score was **53.65 m** on a separate 73 photos. The scoring metric is mean Haversine distance.
+CIS5190 final project. Predict a camera's latitude and longitude from a Penn walkway photograph.
+
+## Current leaderboard packages
+
+The published **395-reference MegaLoc model scored 36.34 m** on the course leaderboard. The **471-reference candidate** improved both local held-out comparisons and is awaiting an official score. Each package includes the model, preprocessor and trained weights via Git LFS. [Download, evaluate or rebuild the current models](models/README.md).
+
+## Earlier ResNet and DINOv2 ensemble
+
+The earlier two-encoder ensemble averaged **49.38 m** on 76 locally held-out photos versus **103.77 m** for the course checkpoint. Its validation score was **53.65 m** on a separate 73 photos. The scoring metric is mean Haversine distance. The instructions below reproduce that earlier ensemble and prepare the shared dataset.
 
 ## Set up
 

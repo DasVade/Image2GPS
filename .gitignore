@@ -37,3 +37,6 @@ training_211213/eval_project_a.py
 .env.*
 .DS_Store
 *:Zone.Identifier
+
+!models/leaderboard-395/model.pth
+!models/candidate-471/model.pth
