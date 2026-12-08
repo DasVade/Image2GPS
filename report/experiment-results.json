@@ -1,0 +1,715 @@
+{
+  "metric": "Mean per-photo Haversine distance (m), lower is better. gain_m = parent minus candidate.",
+  "course_img_val": {
+    "n": 120,
+    "baseline_m": 63.41,
+    "confirmed_395_m": 36.340490509570195,
+    "confirmed_395_timestamp_utc": "20261207T234534Z",
+    "confirmed_395_avg_inference_ms": 93.3425757335499,
+    "confirmed_395_total_inference_s": 11.201109088025987,
+    "coverage_471_score": null
+  },
+  "primary_data": {
+    "team_source_entries": 699,
+    "team_missing_gps": 238,
+    "team_used": 461,
+    "team_capture_date_counts": {
+      "2026:12:06": 268,
+      "2026:10:26": 109,
+      "2026:10:29": 44,
+      "2026:10:22": 20,
+      "2026:10:30": 12,
+      "2026:11:19": 8
+    },
+    "partition": {
+      "seed": 5190,
+      "regional_boundary_longitude": -75.1912,
+      "minimum_separation_m": 6.209687431673005,
+      "counts": {
+        "train": 322,
+        "test": 76,
+        "val": 73
+      },
+      "groups": {
+        "test": 10,
+        "train": 39,
+        "val": 10
+      }
+    }
+  },
+  "early_ensemble": {
+    "validation_73_m": 53.65248917445187,
+    "test_76_m": 49.379,
+    "course_baseline_76_m": 103.769,
+    "expanded_gallery_audit": {
+      "date": {
+        "n": 287,
+        "groups": 36,
+        "original_m": 86.58977259835613,
+        "expanded_m": 93.32726612281174,
+        "gain_m": -6.737493524455602,
+        "group_bootstrap_95_m": [
+          -11.443602086442365,
+          -2.3854099175697936
+        ],
+        "equal_group_gain_m": -2.7996791129113925,
+        "groups_better": 18,
+        "photos_better": 91
+      },
+      "place": {
+        "n": 287,
+        "groups": 36,
+        "original_m": 45.99649876880786,
+        "expanded_m": 44.04124841640978,
+        "gain_m": 1.9552503523980866,
+        "group_bootstrap_95_m": [
+          -0.6052380579881476,
+          5.735510602493066
+        ],
+        "equal_group_gain_m": 3.4589807499927883,
+        "groups_better": 23,
+        "photos_better": 148
+      },
+      "previous_76": {
+        "n": 76,
+        "groups": 10,
+        "original_m": 49.37894872840917,
+        "expanded_m": 45.32447544299383,
+        "gain_m": 4.054473285415337,
+        "group_bootstrap_95_m": [
+          1.596265462913116,
+          7.899294955142469
+        ],
+        "equal_group_gain_m": 3.189861924879988,
+        "groups_better": 9,
+        "photos_better": 59
+      }
+    }
+  },
+  "multiview_parent": {
+    "method": "consensus_flip_prior",
+    "expand": true,
+    "refs": 471,
+    "crossval_395": {
+      "date": 82.52525228812797,
+      "place": 38.37701736462768
+    },
+    "crossval_471": {
+      "date": 81.74298853774937,
+      "place": 37.289136757080556
+    },
+    "control": {
+      "date": 86.49695340649127,
+      "place": 40.474377400306295
+    },
+    "gallery_day_gains": {
+      "2026:10:22": -0.20924562260976387,
+      "2026:10:26": 2.1297098188674113,
+      "2026:12:06": 0.41886379137908136
+    },
+    "holdout_395": 43.89158017317833,
+    "holdout_control": 44.06610747211778,
+    "bridge": false,
+    "deployment_cv": {
+      "date": 81.74298853774937,
+      "place": 37.289136757080556
+    }
+  },
+  "unlabeled_bridge_471": {
+    "date": {
+      "base": 81.74298853774937,
+      "bridge": 82.08650091469976
+    },
+    "place": {
+      "base": 37.289136757080556,
+      "bridge": 36.93791359952684
+    }
+  },
+  "gps_cleaning": {
+    "control": {
+      "date": 81.74298853774937,
+      "holdout": 43.89158017317833,
+      "place": 37.28913675708056
+    },
+    "precision": {
+      "date": 83.00917338494402,
+      "holdout": 44.57047922116118,
+      "place": 37.84516889494656
+    },
+    "smooth": {
+      "date": 81.75632994045594,
+      "holdout": 43.90916501750184,
+      "place": 37.29753309424135
+    },
+    "burst": {
+      "date": 81.86731333854789,
+      "holdout": 43.93009848644824,
+      "place": 37.38602511172071
+    },
+    "precision_smooth": {
+      "date": 83.02403694285353,
+      "holdout": 44.58725387468552,
+      "place": 37.86503361455326
+    },
+    "smooth_burst": {
+      "date": 81.88752632308793,
+      "holdout": 43.94384455115693,
+      "place": 37.39502896269062
+    }
+  },
+  "historical_date_diagnostics": {
+    "photos_over_80m": 144,
+    "of_those_without_reference_within_20m": 131
+  },
+  "coverage_development_selection": {
+    "choice": "hub_coverage",
+    "local_means": {
+      "control": {
+        "date": 81.74298853774937,
+        "place": 37.289136757080556
+      },
+      "top16": {
+        "date": 82.28565397619406,
+        "place": 33.28686275531591
+      },
+      "hub_coverage": {
+        "date": 57.93944581065901,
+        "place": 35.873112395376026
+      },
+      "hub_coverage_soft": {
+        "date": 65.33406144238607,
+        "place": 34.107952608706
+      },
+      "hub_coverage_agreement": {
+        "date": 63.76155544960556,
+        "place": 33.89915000536465
+      },
+      "spatial": {
+        "date": 78.63281329675115,
+        "place": 33.29236257929803
+      },
+      "hub": {
+        "date": 77.38106318974309,
+        "place": 32.66444792621893
+      },
+      "ridge": {
+        "date": 87.53113400892475,
+        "place": 45.73486011794196
+      },
+      "coverage": {
+        "date": 60.40866490042607,
+        "place": 38.732013555035216
+      },
+      "geometry": {
+        "date": 81.28888638481358,
+        "place": 35.80142481771714
+      },
+      "geometry_hub": {
+        "date": 80.97271422760346,
+        "place": 35.751791462694065
+      },
+      "geometry_coverage": {
+        "date": 60.66747456010525,
+        "place": 37.19115693873948
+      }
+    },
+    "folds_improved": {
+      "top16": {
+        "date": 1,
+        "place": 5
+      },
+      "hub_coverage": {
+        "date": 2,
+        "place": 4
+      },
+      "hub_coverage_soft": {
+        "date": 3,
+        "place": 5
+      },
+      "hub_coverage_agreement": {
+        "date": 3,
+        "place": 5
+      },
+      "spatial": {
+        "date": 2,
+        "place": 4
+      },
+      "hub": {
+        "date": 3,
+        "place": 5
+      },
+      "ridge": {
+        "date": 0,
+        "place": 0
+      },
+      "coverage": {
+        "date": 2,
+        "place": 2
+      },
+      "geometry": {
+        "date": 2,
+        "place": 5
+      },
+      "geometry_hub": {
+        "date": 3,
+        "place": 5
+      },
+      "geometry_coverage": {
+        "date": 2,
+        "place": 3
+      }
+    }
+  },
+  "coverage_paired_results": {
+    "date": {
+      "photos": 287,
+      "groups": 36,
+      "parent_mean_m": 81.74298853774937,
+      "candidate_mean_m": 57.93944581065901,
+      "gain_m": 23.803542727090363,
+      "photos_improved": 223,
+      "median_m": {
+        "parent": 80.01740617969078,
+        "candidate": 58.56803802797083
+      },
+      "p90_m": {
+        "parent": 139.09715066156366,
+        "candidate": 96.50992047119895
+      },
+      "by_fold": {
+        "2026:10:22": {
+          "photos": 11,
+          "groups": 2,
+          "parent_mean_m": 28.432144288551104,
+          "candidate_mean_m": 29.66653158429507,
+          "gain_m": -1.2343872957439657,
+          "photos_improved": 5,
+          "median_m": {
+            "parent": 30.746084628827266,
+            "candidate": 34.63410222488281
+          },
+          "p90_m": {
+            "parent": 45.325591426316464,
+            "candidate": 45.55008454648956
+          }
+        },
+        "2026:10:26": {
+          "photos": 65,
+          "groups": 25,
+          "parent_mean_m": 121.13542155754222,
+          "candidate_mean_m": 68.1049880007438,
+          "gain_m": 53.03043355679839,
+          "photos_improved": 63,
+          "median_m": {
+            "parent": 111.15312069991964,
+            "candidate": 64.32499661239575
+          },
+          "p90_m": {
+            "parent": 210.29759867782397,
+            "candidate": 141.21883162054513
+          }
+        },
+        "2026:12:06": {
+          "photos": 211,
+          "groups": 11,
+          "parent_mean_m": 72.38711716549652,
+          "candidate_mean_m": 56.28182407669925,
+          "gain_m": 16.105293088797257,
+          "photos_improved": 155,
+          "median_m": {
+            "parent": 72.8352725149643,
+            "candidate": 59.7708958181764
+          },
+          "p90_m": {
+            "parent": 127.48747478386726,
+            "candidate": 82.24975098680984
+          }
+        }
+      },
+      "by_reference_distance": {
+        "at_most_20m": {
+          "photos": 86,
+          "groups": 12,
+          "parent_mean_m": 42.86628222708517,
+          "candidate_mean_m": 35.04102305387646,
+          "gain_m": 7.825259173208718,
+          "photos_improved": 52,
+          "median_m": {
+            "parent": 31.435302401508196,
+            "candidate": 29.129919330645645
+          },
+          "p90_m": {
+            "parent": 86.72659109407692,
+            "candidate": 67.15949392780169
+          }
+        },
+        "over_20m": {
+          "photos": 201,
+          "groups": 28,
+          "parent_mean_m": 98.37680317813304,
+          "candidate_mean_m": 67.73678092052617,
+          "gain_m": 30.640022257606883,
+          "photos_improved": 171,
+          "median_m": {
+            "parent": 97.99086071937931,
+            "candidate": 69.08744378093783
+          },
+          "p90_m": {
+            "parent": 161.8392554000012,
+            "candidate": 110.62301482824635
+          }
+        }
+      }
+    },
+    "extra_date": {
+      "photos": 64,
+      "groups": 5,
+      "parent_mean_m": 61.495159837839125,
+      "candidate_mean_m": 48.65510366717274,
+      "gain_m": 12.840056170666392,
+      "photos_improved": 54,
+      "median_m": {
+        "parent": 57.82584138077017,
+        "candidate": 49.204227199081735
+      },
+      "p90_m": {
+        "parent": 118.14577694417487,
+        "candidate": 85.94830191473301
+      },
+      "by_fold": {
+        "2026:10:29": {
+          "photos": 44,
+          "groups": 4,
+          "parent_mean_m": 62.53687122062016,
+          "candidate_mean_m": 45.739381856302,
+          "gain_m": 16.797489364318167,
+          "photos_improved": 39,
+          "median_m": {
+            "parent": 56.35173287615126,
+            "candidate": 39.28235748261034
+          },
+          "p90_m": {
+            "parent": 120.69226378114092,
+            "candidate": 87.87180828639463
+          }
+        },
+        "2026:10:30": {
+          "photos": 12,
+          "groups": 1,
+          "parent_mean_m": 66.81083733677373,
+          "candidate_mean_m": 59.468310766881494,
+          "gain_m": 7.342526569892239,
+          "photos_improved": 11,
+          "median_m": {
+            "parent": 67.71178634328493,
+            "candidate": 59.90793496869571
+          },
+          "p90_m": {
+            "parent": 83.30555474853934,
+            "candidate": 68.47855990767718
+          }
+        },
+        "2026:11:19": {
+          "photos": 8,
+          "groups": 1,
+          "parent_mean_m": 47.79223098414148,
+          "candidate_mean_m": 48.471762977398626,
+          "gain_m": -0.679531993257146,
+          "photos_improved": 4,
+          "median_m": {
+            "parent": 48.69070781843494,
+            "candidate": 52.45855144098557
+          },
+          "p90_m": {
+            "parent": 82.82099890431627,
+            "candidate": 78.29303476943035
+          }
+        }
+      },
+      "by_reference_distance": {
+        "at_most_20m": {
+          "photos": 30,
+          "groups": 2,
+          "parent_mean_m": 39.50121422826813,
+          "candidate_mean_m": 32.453973907279995,
+          "gain_m": 7.047240320988135,
+          "photos_improved": 22,
+          "median_m": {
+            "parent": 31.740809361777174,
+            "candidate": 25.76562149188556
+          },
+          "p90_m": {
+            "parent": 78.40839684085296,
+            "candidate": 71.81977147169238
+          }
+        },
+        "over_20m": {
+          "photos": 34,
+          "groups": 3,
+          "parent_mean_m": 80.90158243451944,
+          "candidate_mean_m": 62.95021816119574,
+          "gain_m": 17.951364273323676,
+          "photos_improved": 32,
+          "median_m": {
+            "parent": 75.54170879138704,
+            "candidate": 59.90793496869571
+          },
+          "p90_m": {
+            "parent": 121.59604330272865,
+            "candidate": 88.43577232054662
+          }
+        }
+      }
+    },
+    "holdout": {
+      "photos": 76,
+      "groups": 10,
+      "parent_mean_m": 43.89158017317833,
+      "candidate_mean_m": 45.18652925192085,
+      "gain_m": -1.2949490787425209,
+      "photos_improved": 29,
+      "median_m": {
+        "parent": 42.19318446779356,
+        "candidate": 43.020444605565984
+      },
+      "p90_m": {
+        "parent": 73.58246324557854,
+        "candidate": 76.59147773967311
+      },
+      "by_fold": {
+        "76": {
+          "photos": 76,
+          "groups": 10,
+          "parent_mean_m": 43.89158017317833,
+          "candidate_mean_m": 45.18652925192085,
+          "gain_m": -1.2949490787425209,
+          "photos_improved": 29,
+          "median_m": {
+            "parent": 42.19318446779356,
+            "candidate": 43.020444605565984
+          },
+          "p90_m": {
+            "parent": 73.58246324557854,
+            "candidate": 76.59147773967311
+          }
+        }
+      },
+      "by_reference_distance": {
+        "at_most_20m": {
+          "photos": 58,
+          "groups": 9,
+          "parent_mean_m": 41.017006411112305,
+          "candidate_mean_m": 43.70671653504314,
+          "gain_m": -2.6897101239308436,
+          "photos_improved": 18,
+          "median_m": {
+            "parent": 40.96419465615566,
+            "candidate": 42.357223878250736
+          },
+          "p90_m": {
+            "parent": 71.41167047909924,
+            "candidate": 75.6390300085588
+          }
+        },
+        "over_20m": {
+          "photos": 18,
+          "groups": 3,
+          "parent_mean_m": 53.15409562872444,
+          "candidate_mean_m": 49.95481467297126,
+          "gain_m": 3.199280955753186,
+          "photos_improved": 11,
+          "median_m": {
+            "parent": 47.99806832221143,
+            "candidate": 44.847990063892354
+          },
+          "p90_m": {
+            "parent": 89.18594616840005,
+            "candidate": 76.66254448578138
+          }
+        }
+      }
+    },
+    "place": {
+      "photos": 287,
+      "groups": 36,
+      "parent_mean_m": 37.28913675708056,
+      "candidate_mean_m": 35.87311239537602,
+      "gain_m": 1.4160243617045378,
+      "photos_improved": 182,
+      "median_m": {
+        "parent": 30.783429185973866,
+        "candidate": 31.322195677284117
+      },
+      "p90_m": {
+        "parent": 75.96018560803797,
+        "candidate": 68.66032855370233
+      },
+      "by_fold": {
+        "1": {
+          "photos": 58,
+          "groups": 6,
+          "parent_mean_m": 53.889465400717725,
+          "candidate_mean_m": 51.14120458936297,
+          "gain_m": 2.7482608113547475,
+          "photos_improved": 35,
+          "median_m": {
+            "parent": 50.915094753417534,
+            "candidate": 51.40358824746736
+          },
+          "p90_m": {
+            "parent": 90.62611589465746,
+            "candidate": 78.97744940380552
+          }
+        },
+        "2": {
+          "photos": 58,
+          "groups": 8,
+          "parent_mean_m": 34.2318876663514,
+          "candidate_mean_m": 32.08558513632032,
+          "gain_m": 2.146302530031077,
+          "photos_improved": 40,
+          "median_m": {
+            "parent": 27.31980921884262,
+            "candidate": 27.32173826174229
+          },
+          "p90_m": {
+            "parent": 52.13254614819977,
+            "candidate": 51.924935509320164
+          }
+        },
+        "3": {
+          "photos": 57,
+          "groups": 6,
+          "parent_mean_m": 44.188549341621155,
+          "candidate_mean_m": 41.10941275093301,
+          "gain_m": 3.079136590688137,
+          "photos_improved": 38,
+          "median_m": {
+            "parent": 37.28451441010046,
+            "candidate": 39.37594252137884
+          },
+          "p90_m": {
+            "parent": 76.95826614781564,
+            "candidate": 66.69619516812743
+          }
+        },
+        "4": {
+          "photos": 57,
+          "groups": 8,
+          "parent_mean_m": 26.174362113500848,
+          "candidate_mean_m": 27.78466834933762,
+          "gain_m": -1.6103062358367668,
+          "photos_improved": 31,
+          "median_m": {
+            "parent": 27.177906542103383,
+            "candidate": 29.033598546435407
+          },
+          "p90_m": {
+            "parent": 40.07829274960731,
+            "candidate": 43.15534804042869
+          }
+        },
+        "5": {
+          "photos": 57,
+          "groups": 8,
+          "parent_mean_m": 27.723821376318558,
+          "candidate_mean_m": 27.043277731015117,
+          "gain_m": 0.6805436453034444,
+          "photos_improved": 38,
+          "median_m": {
+            "parent": 25.917857288114277,
+            "candidate": 25.907529912438044
+          },
+          "p90_m": {
+            "parent": 36.89416692455912,
+            "candidate": 36.452237914657765
+          }
+        }
+      },
+      "by_reference_distance": {
+        "at_most_20m": {
+          "photos": 181,
+          "groups": 31,
+          "parent_mean_m": 31.660131941123325,
+          "candidate_mean_m": 31.518260280558106,
+          "gain_m": 0.14187166056521802,
+          "photos_improved": 107,
+          "median_m": {
+            "parent": 25.988615156302668,
+            "candidate": 27.375649772818303
+          },
+          "p90_m": {
+            "parent": 62.17012611323397,
+            "candidate": 60.52687815175746
+          }
+        },
+        "over_20m": {
+          "photos": 106,
+          "groups": 10,
+          "parent_mean_m": 46.90092799942263,
+          "candidate_mean_m": 43.30922779898021,
+          "gain_m": 3.5917002004424314,
+          "photos_improved": 75,
+          "median_m": {
+            "parent": 37.41619050174798,
+            "candidate": 36.82054031146687
+          },
+          "p90_m": {
+            "parent": 81.2187497231958,
+            "candidate": 73.04224403520728
+          }
+        }
+      }
+    }
+  },
+  "coverage_cpu_validation": {
+    "variant": "hub_coverage",
+    "references": 471,
+    "strict_load": true,
+    "zero_label_inputs_identical": true,
+    "torch": "2.9.1+cpu",
+    "cpu_395_heldout_m": 45.185,
+    "local_120_timing_seconds": 41.28381128199999,
+    "max_deviation_m": 2.3028029327231162e-07,
+    "weights_bytes": 321356559,
+    "sha256": "81c8e14a489f17242b87fb4706d397af820e6803ef18ef7e1449d5c0b56f0cea"
+  },
+  "early_validation_73_m": {
+    "course_checkpoint": 104.77,
+    "frozen_course_encoder_10_references": 93.72,
+    "frozen_course_encoder_322_references": 60.83,
+    "augmented_resnet_kernel": 54.36,
+    "frozen_dinov2": 57.78,
+    "adapted_dinov2": 57.05,
+    "equal_ensemble": 53.65
+  },
+  "supplementary_batch": {
+    "input": 258,
+    "distinct_fixes": 5,
+    "in_area_images": 101,
+    "in_area_fixes": 4,
+    "references_after_adding": 423,
+    "selected_candidate_validation_73_m": 53.71,
+    "selected_candidate_holdout_76_m": 55.85
+  },
+  "nested_configuration_comparison": {
+    "date": {
+      "current": 93.32726612282164,
+      "landmark": 85.5079704626885,
+      "blend": 87.78525799980599
+    },
+    "place": {
+      "current": 44.04124841640949,
+      "landmark": 40.47437709403578,
+      "blend": 39.986170711358106
+    }
+  },
+  "source_records": {
+    "data": "Source archive counts and frozen group split summary.",
+    "early": "Validation sweeps; official local evaluator; paired expanded gallery audit.",
+    "leaderboard": "Team's successful submission receipt, img_val, 20261207T234534Z. Baseline shown to two decimals.",
+    "multiview": "Locked paired fold estimates for the 395-reference and 471-reference pools.",
+    "coverage": "Paired development and confirmation errors; grouped by fold and permitted-reference distance. The 76-image checkpoint uses 395 references.",
+    "cpu": "Published 471-reference package, release SHA-256 and local 120-input blind replay."
+  }
+}

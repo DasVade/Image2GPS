@@ -3,9 +3,10 @@
 | Package | Reference photos | Leaderboard mean distance on 120 photos | Local place-held-out mean | Local date-held-out mean |
 | --- | ---: | ---: | ---: | ---: |
 | [leaderboard-395](leaderboard-395/) | 395 | **36.34049 m** | 40.47 m | 86.50 m |
-| [candidate-471](candidate-471/) | 471 | Pending | **37.29 m** | **81.74 m** |
+| [candidate-471](candidate-471/) | 471 | Pending | 37.29 m | 81.74 m |
+| [coverage-471](coverage-471/) | 471 | Pending | **35.87 m** | **57.94 m** |
 
-Lower is better. The leaderboard row is the GGBond submission at `20261207T234534Z` on `img_val`. Each local comparison used the same 287 query photos. Five folds excluded the query capture groups, and three date folds also excluded the query day. The local numbers compare the two recipes with each fold's permissible references. The published 471-photo gallery includes the team's 76 local test images. For an independent score on that package, use images outside its gallery.
+Lower is better. The leaderboard row is the GGBond submission at `20261207T234534Z` on `img_val`. Each local comparison used the same 287 query photos. Five folds excluded the query capture groups, and three date folds also excluded the query day. The local numbers compare the three recipes with each fold's permissible references. Both published 471-photo galleries include the team's 76 local test images. Evaluate either complete 471-photo package on images outside its gallery.
 
 ## Download and run
 
@@ -18,7 +19,7 @@ python -m pip install torch==2.9.1 torchvision==0.24.1 --index-url https://downl
 python -m pip install -r requirements.txt
 ```
 
-For the leaderboard, upload **model.py**, **model.pth** and **preprocess.py** from the same package directory. Use `leaderboard-395` to replay the confirmed result, or `candidate-471` to test the locally stronger version. A complete checkout already contains all three files in each directory.
+For the leaderboard, upload **model.py**, **model.pth** and **preprocess.py** from the same package directory. Use `leaderboard-395` for the confirmed result, `candidate-471` for the original multiview rule, or `coverage-471` for the new coverage-aware rule. A complete checkout already contains all three files in each directory.
 
 To replay the 395-reference package on the local 76-photo test split, first follow the repository's shared-data preparation steps. The course CPU evaluator measured **44.06 m** on that split.
 
@@ -26,16 +27,21 @@ To replay the 395-reference package on the local 76-photo test split, first foll
 python eval_project_a.py --model models/leaderboard-395/model.py --weights models/leaderboard-395/model.pth --preprocess models/leaderboard-395/preprocess.py --csv experiment/test.csv --batch-size 16
 ```
 
-To evaluate the 471-reference candidate on new labeled photos, use the same command with `models/candidate-471/` for all three files and replace the CSV. The CSV columns are `file_name,Latitude,Longitude`. Image paths are relative to the CSV. Both models predict coordinates from RGB pixels.
+To evaluate either 471-reference package on new labeled photos, use the same command with `models/candidate-471/` or `models/coverage-471/` for all three files and replace the CSV. The CSV columns are `file_name,Latitude,Longitude`. Image paths are relative to the CSV. All three models predict coordinates from RGB pixels.
 
 | Checkpoint | Size in bytes | SHA-256 |
 | --- | ---: | --- |
 | `leaderboard-395/model.pth` | 229711726 | `b15f3c3cfecde154fd3875c9c82324b58b41fb8461bd5b5eed86931fbc5479cd` |
 | `candidate-471/model.pth` | 321351886 | `79927fe1a0637f13ff387706891864d09d3e5634ae7915e5bb29d1fffdb9871f` |
+| `coverage-471/model.pth` | 321356559 | `81c8e14a489f17242b87fb4706d397af820e6803ef18ef7e1449d5c0b56f0cea` |
+
+## Coverage experiment
+
+The new rule discounts references that match many other capture groups. It combines the parent prediction with a vote from the top 16 calibrated matches and shifts weak visual estimates toward poorly covered stretches of the mapped campus perimeter. On three additional dates (64 queries), the parent and candidate scored 61.50 and 48.66 m. In the historical 76-photo comparison, both rules used 395 references; the means were 43.89 and 45.19 m. The new full package ran 120 local inputs in 41.28 seconds in PyTorch 2.9.1 on CPU. [Selection, ablations and diagnostics](../report/model-selection.zh.md) · [Recorded results](../report/experiment-results.json).
 
 ## Rebuild a gallery
 
-Both packages use a frozen MegaLoc encoder. The team fits a reference gallery from labeled campus photos. The 395-reference model compares one image descriptor with its gallery and averages coordinates using similarity weights. The 471-reference model combines whole-image, cropped, grayscale and mirrored comparisons. Agreement among views determines how sharply to weight matches. Weak matches also receive a campus-center prior. The five GPS-cleaning variants evaluated after this candidate each increased the mean error on both local protocols. The candidate uses the original reference coordinates and weights.
+All three packages use a frozen MegaLoc encoder. The team fits a reference gallery from labeled campus photos. The 395-reference model compares one image descriptor with its gallery and averages coordinates using similarity weights. The original 471-reference model combines whole-image, cropped, grayscale and mirrored comparisons. Agreement among views determines how sharply to weight matches. Weak matches also receive a campus-center prior. The five GPS-cleaning variants evaluated after this candidate each increased the mean error on both local protocols. The candidate uses the original reference coordinates and weights.
 
 To fit the galleries from the original collection, use the seven primary team ZIPs and the ten course starter photos in the directory layout described in the root README. Run from the repository root. The 471-reference calibration uses capture groups from the original archive metadata. The 395-reference model also accepts the manifest generated by `prepare_dataset.py` from the team's shared ZIPs.
 
@@ -46,6 +52,7 @@ mkdir -p data/pretrained
 curl -fL --retry 2 https://huggingface.co/gberton/MegaLoc/resolve/a0f34722c4297ff787e022433799250180860af7/model.safetensors -o data/pretrained/megaloc.safetensors
 python models/rebuild.py leaderboard-395 --pretrained data/pretrained/megaloc.safetensors --output experiment/rebuilt/395/model.pth
 python models/rebuild.py candidate-471 --pretrained data/pretrained/megaloc.safetensors --output experiment/rebuilt/471/model.pth
+python models/rebuild.py coverage-471 --pretrained data/pretrained/megaloc.safetensors --output experiment/rebuilt/coverage-471/model.pth
 ```
 
 The script uses CUDA when available and accepts `--device cpu`. It verifies the upstream checkpoint digest before building. Evaluate a rebuilt checkpoint with the matching package's model and preprocessing scripts. Hardware and PyTorch versions can introduce small numerical differences. The published files above preserve the exact weights used for the reported comparisons. MegaLoc's MIT notice is included in both model files. [Upstream model and weights](https://huggingface.co/gberton/MegaLoc)

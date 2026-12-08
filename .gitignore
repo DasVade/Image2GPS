@@ -40,3 +40,5 @@ training_211213/eval_project_a.py
 
 !models/leaderboard-395/model.pth
 !models/candidate-471/model.pth
+!models/coverage-471/model.pth
+!report/coverage-results.png

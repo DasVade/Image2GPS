@@ -1,4 +1,4 @@
-"""Fit the two published MegaLoc reference galleries from campus photos."""
+"""Fit the published MegaLoc reference galleries from campus photos."""
 import argparse
 import hashlib
 import importlib.util
@@ -18,6 +18,41 @@ ORIGIN = np.array([39.9519, -75.1915])
 SCALE = np.array([111195., 111195. * np.cos(np.deg2rad(39.952))])
 # Centroid of the project walkway polygon, in north/east meters from ORIGIN.
 CAMPUS_CENTER = [-26.210834552732088, 7.47748088580677]
+
+
+# Latitude/longitude vertices around the project perimeter, in traversal order.
+# Sample the seven Walnut, 34th, Spruce and 33rd Street edges used in the experiment.
+PERIMETER = np.array([
+    [39.9525636924461, -75.1900370810119],
+    [39.9528235879216, -75.1920997564121],
+    [39.9523256338824, -75.1922026270495],
+    [39.9516305425642, -75.192346220154],
+    [39.9504554422581, -75.1925889677225],
+    [39.9503297699873, -75.1916921799281],
+    [39.9514167170767, -75.1904268746259],
+    [39.9515648048219, -75.1902544835889],
+])
+
+
+def coverage_buffers(cross_group_similarity, xy):
+    similarities = cross_group_similarity.astype(np.float64)
+    top_five = np.partition(similarities, -5, axis=1)[:, -5:]
+    if not np.isfinite(top_five).all():
+        raise ValueError("Coverage calibration needs five references from other capture groups per image")
+    commonness = top_five.mean(axis=1)
+    bias = .5 * np.clip(commonness - np.median(commonness), -.12, .12)
+
+    vertices = (PERIMETER - ORIGIN) * SCALE
+    midpoints, lengths = [], []
+    for start, end in zip(vertices, np.roll(vertices, -1, axis=0)):
+        length = np.linalg.norm(end - start)
+        count = int(np.ceil(length / 5.))
+        midpoints.extend(start + (end-start) * (np.arange(count)[:, None] + .5) / count)
+        lengths.extend([length/count] * count)
+    gaps = np.linalg.norm(np.asarray(midpoints)[:, None, :] - xy[None, :, :], axis=2).min(axis=1)
+    mass = np.asarray(lengths) * (1. - np.exp(-.5 * (gaps/25.)**2))
+    center = np.average(midpoints, axis=0, weights=mass)
+    return {"ref_bias": torch.from_numpy(bias), "unseen_center": torch.from_numpy(center)}
 
 
 def load_module(path):
@@ -77,7 +112,7 @@ def view(batch, index, gray_transform):
                          mode="bilinear", align_corners=False)
 
 
-def fit_multiview(reference_model, net, images, df, projection, selected, device):
+def fit_multiview(reference_model, net, images, df, projection, selected, device, *, coverage):
     # The backbone's inference parameters are stored in half precision. The full
     # upstream projection is used at fit time to form normalized 8448-D references.
     net.half().float()
@@ -105,6 +140,8 @@ def fit_multiview(reference_model, net, images, df, projection, selected, device
         "xy": torch.from_numpy((df[["Latitude","Longitude"]].to_numpy() - ORIGIN) * SCALE),
         "map_center": torch.tensor(CAMPUS_CENTER, dtype=torch.float64),
     }
+    if coverage:
+        state.update(coverage_buffers(intrinsic, state["xy"].numpy()))
     for key, refs in (("color_refs", d[:,:4].reshape(-1,8448)), ("gray_refs", d[:,4]),
                       ("mirror_refs", d[:,5])):
         refs = refs.contiguous()
@@ -115,7 +152,7 @@ def fit_multiview(reference_model, net, images, df, projection, selected, device
 
 @torch.inference_mode()
 def rebuild(args):
-    multi = args.variant == "candidate-471"
+    multi = args.variant in ("candidate-471", "coverage-471")
     folder = HERE / args.variant
     module = load_module(folder / "model.py")
     transform = load_module(folder / "preprocess.py").TRANSFORM
@@ -131,7 +168,8 @@ def rebuild(args):
              for k,v in net.state_dict().items()}
     net.to(args.device)
     if multi:
-        state.update(fit_multiview(module.get_model(), net, images, df, projection, selected, args.device))
+        state.update(fit_multiview(module.get_model(), net, images, df, projection, selected, args.device,
+                                   coverage=args.variant == "coverage-471"))
     else:
         state["gallery"] = torch.cat([net(x.to(args.device)).cpu() for x in images.split(16)])
         state["locations"] = torch.from_numpy(
@@ -143,7 +181,7 @@ def rebuild(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("variant", choices=["leaderboard-395","candidate-471"])
+    parser.add_argument("variant", choices=["leaderboard-395","candidate-471","coverage-471"])
     parser.add_argument("--pretrained", type=Path, required=True)
     parser.add_argument("--manifest", type=Path, default=Path("experiment/manifest.csv"))
     parser.add_argument("--output", type=Path, required=True)

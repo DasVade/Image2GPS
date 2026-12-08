@@ -4,7 +4,9 @@ CIS5190 final project. Predict a camera's latitude and longitude from a Penn wal
 
 ## Current leaderboard packages
 
-The published **395-reference MegaLoc model scored 36.34 m** on the course leaderboard. The **471-reference candidate** improved both local held-out comparisons and is awaiting an official score. Each package includes the model, preprocessor and trained weights via Git LFS. [Download, evaluate or rebuild the current models](models/README.md).
+The 395-reference MegaLoc package scored **36.34 m** on the official hidden set. The newest package, **coverage-471**, lowered mean error from 61.50 to 48.66 m on three further capture dates and raised it from 43.89 to 45.19 m on the historical 76-photo comparison with reduced galleries. Its leaderboard score is pending. [Model packages and reproduction](models/README.md).
+
+The team report materials trace the model choices, controlled comparisons, GPS-cleaning experiments and trade-offs across dates. [Detailed Chinese retrospective](report/model-selection.zh.md) · [English LaTeX passages](report/model-selection.tex) · [Comparison figure](report/coverage-results.png) · [Aggregate results](report/experiment-results.json).
 
 ## Earlier ResNet and DINOv2 ensemble
 

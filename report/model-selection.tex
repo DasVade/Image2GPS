@@ -1,0 +1,81 @@
+% Standalone paragraphs for the course report. Choose the paragraphs that fit the page limit.
+% From a project with this directory layout: \input{report/model-selection}
+% All content uses standard LaTeX article commands.
+\paragraph{How the first controlled comparison shaped our model.}
+We began with a practical question: could our phone photos improve localization even if the visual encoder stayed fixed?
+With the course encoder and the same kernel readout, replacing ten starter references with all 322 training images reduced mean validation error from 93.72 to 60.83\,m on the same 73 queries.
+After fine-tuning, the ResNet-18 branch reached 54.36\,m. A frozen DINOv2 branch reached 57.78\,m.
+Averaging their coordinate estimates reached 53.65\,m, so we retained the simple equal-weight ensemble.
+It improved 69 of the 76 local holdout predictions relative to the course checkpoint and reduced the mean from 103.77 to 49.38\,m.
+
+\paragraph{Why one local holdout was insufficient.}
+Adding references to the early ensemble reduced its error on the historical 76-photo set from 49.38 to 45.32\,m.
+The same change increased error under date-held-out evaluation from 86.59 to 93.33\,m.
+Photos from one walk share lighting, device characteristics and the part of campus the photographer visited.
+Capture-group folds test transfer to an omitted location while allowing other locations from the same session.
+Date folds also remove the entire query day and every group represented among the queries.
+This comparison changed how we selected later models: a gain on one familiar route called for corroboration across acquisition dates.
+
+\paragraph{Why a frozen place-recognition model became our submitted system.}
+A recognizable facade can directly support a nearby reference location, even when a coordinate regression head has seen few examples there.
+This observation motivated the use of MegaLoc, a pretrained visual place-recognition encoder.\footnote{G. Berton and C. Masone, \emph{MegaLoc: One Retrieval to Place Them All}, arXiv:2502.17237, 2025.}
+We kept its weights frozen, selected 1,536 descriptor coordinates with a fixed seed, and fitted a gallery from our labeled campus photographs.
+Our submitted model averages the GPS coordinates of 395 references using a softmax over cosine similarities with logit multiplier 32.
+The gallery contains 312 team training photos, ten starter photos and the 73 former validation photos.
+On the course's 120 hidden images, the intervention as a whole reduced mean Haversine error from the course baseline's 63.41\,m to \textbf{36.34\,m}; inference took 11.20\,s.
+On the separate 76-photo local holdout it scored 44.06\,m.
+
+\paragraph{Learning from unsuccessful data cleaning.}
+A supplementary batch contained 258 readable GPS labels but only five distinct coordinate pairs.
+Keeping the 101 photos at four in-area coordinates and repeating model selection yielded 53.71\,m on validation and 55.85\,m on the local holdout, compared with 53.65 and 49.38\,m before the expansion.
+The acquisition and fix dates differed; without surveyed ground truth we could not assign an error to each fix.
+We later tested handset-reported uncertainty directly on the multiview MegaLoc model.
+Downweighting references by horizontal GPS uncertainty raised place-held-out error from 37.29 to 37.85\,m and date-held-out error from 81.74 to 83.01\,m.
+Short-burst coordinate smoothing also gave no improvement. These experiments led us to keep the recorded coordinates and investigate the evidence each reference contributes during retrieval.
+
+\paragraph{Separating multiview retrieval from gallery expansion.}
+Holding the available gallery pool at 395 images, the multiview rule improved the paired place/date means from 40.47/86.50 to 38.38/82.53\,m.
+It combines full-image, cropped-reference, grayscale and mirrored comparisons. Agreement among predicted locations sharpens the vote, and weak evidence allows a shift toward the campus center.
+Expanding the pool to 471 images brought the two means to 37.29/81.74\,m under the same exclusion rules.
+The final export uses all 471 images. Each evaluation fold excludes the query groups, and date folds exclude the query day.
+
+\paragraph{Two reasons a plausible match can give a poor coordinate.}
+Under date holdout, 131 of the 144 queries with errors above 80\,m had no reference within 20\,m in that fold.
+We investigated both visual ambiguity and geographic coverage.
+For each reference we measure how strongly it typically matches other capture groups and reduce the voting influence of references that match many places.
+The revised prediction mixes the parent's estimate with a vote from the 16 highest calibrated scores.
+When the best visual match is weak, it also moves toward a length-weighted center of underrepresented segments of the project perimeter.
+Both corrections are fitted using the permitted gallery; inference consumes only query pixels.
+
+\paragraph{Choosing the trade-off.}
+On the development folds, reference calibration with a top-16 vote achieved the lowest place error (32.66\,m) and a date error of 77.38\,m.
+Coverage correction alone yielded 38.73 and 60.41\,m.
+We required a reduction in both protocol means and improvements in at least three of five place folds and two of three date folds.
+Among eligible rules we minimized the mean of the two errors normalized by their respective parent scores.
+This selected the combined rule. After locking it, we evaluated three additional capture dates and replayed the familiar 76-photo test with both galleries restricted to 395 references.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\hline
+Evaluation protocol & Queries & Multiview (m) & Coverage-aware (m) \\
+\hline
+Place-held-out development & 287 & 37.29 & 35.87 \\
+Date-held-out development & 287 & 81.74 & 57.94 \\
+Three additional dates & 64 & 61.50 & 48.66 \\
+Historical local holdout & 76 & 43.89 & 45.19 \\
+\hline
+\end{tabular}
+\end{center}
+The first two rows reuse the same query photos under different gallery exclusions.
+The last row compares two multiview rules with the same reduced reference pool.
+The complete 471-reference packages include these 76 photos. Their replay in the complete package tests implementation and speed only.
+The coverage-aware package processed 120 local inputs in 41.28\,s with the course CPU environment.
+
+\paragraph{Where the correction helped and where it hurt.}
+The new rule improved 54 of the 64 queries from the additional dates, spanning five distinct capture groups.
+The largest contribution came from October 29 (44 queries, 62.54 to 45.74\,m).
+November 19 moved in the opposite direction (eight queries, 47.79 to 48.47\,m).
+On the historical holdout, 58 queries had a reference within 20\,m and worsened on average from 41.02 to 43.71\,m; the other 18 improved from 53.15 to 49.95\,m.
+The extra-date queries without a nearby reference also improved, from 80.90 to 62.95\,m.
+These outcomes support trying coverage correction for weakly covered routes. A new capture day and an official hidden-set score would test how far the gain transfers.
+Our next collection would revisit the Spruce Street and South 33rd Street gaps from matching headings on two days, reserving the second visit until the models are locked.
